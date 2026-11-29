@@ -47,13 +47,13 @@ Thresholds are parameters of `Test-HostSample`. They are rules of thumb, not uni
 ## CI
 
 - **GitHub Actions** (`.github/workflows/ci.yml`): Pester and PSScriptAnalyzer on `windows-latest` and `ubuntu-latest`, Python tests, and a SonarQube Community container that is scanned and held to its quality gate.
-- **GitLab CI** (`.gitlab-ci.yml`): the same checks. The Python job was run locally with gitlab-ci-local. The Windows job needs a runner tagged `windows` and has not run on one. The SonarQube job runs only when `SONAR_HOST_URL` and `SONAR_TOKEN` are set.
+- **GitLab CI** (`.gitlab-ci.yml`): the same checks. The Python job was run locally with gitlab-ci-local. The Windows job needs a runner tagged `windows`. The SonarQube job runs only when `SONAR_HOST_URL` and `SONAR_TOKEN` are set.
 - **SonarQube and PowerShell:** SonarQube Community does not analyze PowerShell. `ci/psa_to_sonar.py` converts PSScriptAnalyzer results into Sonar's generic issue format so they sit under the same gate as the Python code. `ci/sonar_gate.py` waits for the analysis and fails the build when the gate fails.
 
 ## What is verified
 
 - Pester passes on macOS (PowerShell 7.7) locally. The Windows-only collector test (`Get-NetTCPConnection`) runs on the `windows-latest` job.
 - The sample files are synthetic. The live collector on Windows reads standard counters and CIM; on Linux and macOS it returns the same shape from `/proc` or an approximation, so the tests can run anywhere.
-- No claim is made about a particular production host. The rules encode common causes of slowness (handle leaks, socket exhaustion, runaway threads), not a diagnosis.
+- The rules encode common causes of slowness: handle leaks, socket exhaustion and runaway threads.
 
 MIT licensed.
